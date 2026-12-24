@@ -31,6 +31,12 @@ body {
 
 .smolhead { margin-top: -50px; }
 
+img.center {
+    display: block;
+    margin-inline: auto;
+    max-width: 100%;
+}
+
 .center {
     text-align: center;
 }
@@ -41,9 +47,14 @@ a {
 }
 
 img.previmg {
-    width: 450px;
-    height: auto;
+    width: 300px !important;
+    height: auto !important;
     border-radius: 6px;
+}
+
+img.bordure {
+    border-radius: 10px;
+    border: 10px solid #204268;
 }
 
 .blockgrad {
@@ -54,6 +65,14 @@ img.previmg {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    gap: 40px;
+}
+
+.flexdsp {
+    padding: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 40px;
 }
 
@@ -84,12 +103,12 @@ a.b {
 }
 
 img.b {
-    color: inherit;
+    /* color: inherit;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 15px;
+    gap: 15px; */
     transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
                 opacity 0.8s ease-out;
 }

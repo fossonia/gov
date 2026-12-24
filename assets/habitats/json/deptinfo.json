@@ -1,0 +1,56 @@
+{
+    "zhv": {
+        "src": "zhvfull.png", "rdr": "",
+        "alt": "The ZHV logo.",
+        "fnm": "Fossonian Bank Vault",
+        "strli": [
+            "Handles all of your money whether physically or digitally — we make sure that nothing can get in your pocket except you.",
+            ["ZHV are also the ones who manage the country's budget and billings to ensure the country's growth.",
+            "Additionally, we control inflation for the stability of our economy."]
+        ], "isb": false, "isfa": false
+    },
+    "dis": {
+        "src": "disfull.png",
+        "alt": "The DIS Coat of Arms.",
+        "fnm": "Department of Intelligence and Surveillance",
+        "strli": [
+            "The department that handles your security and a source of public information.",
+            ["DIS offers WDIS, the official news and information outlet directly connected to the Royal Circle;",
+            "ensuring that WDIS are first to announcing the most recent updates about the government."]
+        ], "isb": false, "isfa": false
+    },
+    "fde": {
+        "src": "fdefull.png", "rdr": "",
+        "alt": "FDE's Coat of Arms.",
+        "fnm": "Fossonian Department for Environmentalism",
+        "strli": [
+            "Us Fossonians deeply care about nature; so we made a department for it.",
+            "FDE has a passion for preserving nature and wildlife; guiding the government to the right paths to further reduce climate change."
+        ], "isb": false, "isfa": false
+    },
+    "fas": {
+        "src": "fsafull.png", "rdr": "",
+        "alt":"A minimalist logo for the FSA.",
+        "fnm": "Fossonian Space and Aeronautics Agency",
+        "strli": [
+            "The Fossonian Space and Aeronautics Agency is responsible for space research and air travel technology.",
+            "FSA unites all Fossonians in space exploration and for advancing our technology further into the future."
+        ], "isb": false, "isfa": false
+    },
+    "indepartment": {
+        "src": "indepartment.png", "rdr": "",
+        "alt": "The Coat of Arms for Indepartment.",
+        "fnm": "Indepartment",
+        "strli": [
+            "We are more than just a fancy name; we handle all external systems of Fossonia; including external sovereignty and tourism."
+        ], "isb": false, "isfa": true
+    },
+    "fad": {
+        "src": "fad.png", "rdr": "",
+        "alt": "The Coat of Arms for FAD.",
+        "fnm": "Fossonian Army Department",
+        "strli": [
+            "FAD is a department in charge of our military force."
+        ], "isb": false, "isfa": false
+    }
+}

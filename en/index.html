@@ -12,33 +12,33 @@
         <h1 class="veryhead bighead">Just Fossonia.</h1>
         <h1 class="smolhead center">Making the legal world easier</h1>
         <br>
-        <div class="blockgrad dashb">
-            <a href="Apply For e-ID.html" class="b">
-                <img class="previmg" src="../eid.png" onerror="this.src='../null.png';" alt="Apply for e-ID">
+        <div class="blockgrad dashb" id="main">
+            <a href="Apply_For_e-ID.html" class="b">
+                <img class="previmg" src="../eid.png" alt="Apply for e-ID">
                 <h1>Apply for an e-ID</h1>
             </a>
-            <a href="Apply For Token.html" class="b">
-                <img class="previmg" src="../hash.png" onerror="this.src='null.png';" alt="Apply for Token">
+            <a href="Apply_For_Token.html" class="b">
+                <img class="previmg" src="../assets/hash.png" alt="Apply for Token">
                 <h1>Apply for a Citizen's Token</h1>
             </a>
-            <a href="Law - Help Portal.html" class="b">
-                <img class="previmg" src="../document.png" onerror="this.src='../null.png';" alt="Help Portal for laws">
+            <a href="Law_Help_Portal.html" class="b">
+                <img class="previmg" src="../assets/document.png" alt="Help Portal for laws">
                 <h1>Want to understand our laws further?</h1>
             </a>
-            <a href="Everyday Help Portal.html" class="b">
-                <img class="previmg" src="../roadmap.png" onerror="this.src='../null.png';" alt="Help Portal">
+            <a href="Everyday_Help_Portal.html" class="b">
+                <img class="previmg" src="../assets/roadmap.png" alt="Help Portal">
                 <h1>Tips and facts for your issues</h1>
             </a>
             <a href="Departments.html" class="b">
-                <img class="previmg" src="../depts.png" onerror="this.src='../null.png';" alt="Departments">
+                <img class="previmg" src="../assets/depts.png" alt="Departments">
                 <h1>List of our departments</h1>
             </a>
             <a href="../archives-int.html" class="b">
-                <img class="previmg" src="../meeting.png" onerror="this.src='../null.png';" alt="Laws Archive">
+                <img class="previmg" src="../assets/meeting.png" alt="Laws Archive">
                 <h1>Law And Meeting Archives</h1>
             </a>
-            <a href="Profiles of the Royal Circle.html" class="b">
-                <img class="previmg" src="../lkfind.png" onerror="this.src='../null.png';" alt="Find our LK">
+            <a href="Profiles_of_the_Royal_Circle.html" class="b">
+                <img class="previmg" src="../assets/lkfind.png" alt="Find our LK">
                 <h1>Contact the Royal Circle</h1>
             </a>
         </div>
@@ -57,6 +57,13 @@
             }, observerOptions);
             document.querySelectorAll('a.b').forEach(card => {
                 observer.observe(card);
+            });
+
+            document.getElementById('main').querySelectorAll('a img').forEach(lmn => {
+                lmn.onerror = function () {
+                    this.onerror = null;
+                    this.src = '../assets/null.png'
+                }
             });
         </script>
     </body>

@@ -2,25 +2,33 @@
     font-family: 'Inter';
     src: url('inter.woff2') format('woff2');
 }
+
 @font-face {
     font-family: 'Agrandir';
     src: url('agrandirb.woff2') format('woff2');
 }
+
 :root {
     --font: 'Inter', sans-serif;
     --bgcol: linear-gradient(45deg, rgb(125, 194, 255), rgb(99, 216, 157));
     --txtcol: white;
+    --mid: #0f9;
+    --szil: #1b8fe8;
+    --plirae: #20195f;
+    interpolate-size: allow-keywords
 }
 
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     font-family: var(--font);
-    background: var(--bgcol); 
+    background: var(--bgcol);
     min-height: 100vh;
-    margin: 0;
     color: var(--txtcol);
-    margin: 50px;
+    margin: clamp(16px, 5vw, 50px);
+    overflow-x: hidden;
 }
 
 p.i {
@@ -37,14 +45,19 @@ p.i {
     font-family: 'Agrandir', sans-serif;
 }
 
-.bighead { margin-top: 100px; }
+.bighead {
+    margin-top: clamp(40px, 8vw, 100px);
+}
 
-.smolhead { margin-top: -50px; }
+.smolhead {
+    margin-top: clamp(-50px, -4vw, -15px);
+}
 
 img.center {
     display: block;
     margin-inline: auto;
     max-width: 100%;
+    height: auto;
 }
 
 .center {
@@ -56,9 +69,13 @@ a {
     text-decoration: none;
 }
 
+.tightup {
+    margin-top: -25px;
+}
+
 a.normal {
-    color: #0f9;
-    background-color: #20195f;
+    color: var(--mid);
+    background-color: var(--plirae);
     font-size: 80%;
     padding: 3px 6px;
     border-radius: 8px;
@@ -69,38 +86,98 @@ a.normal {
 }
 
 details *:not(summary) {
-    text-indent: 40px;
+    text-indent: clamp(16px, 4vw, 40px);
 }
-details summary { font-weight: bold; }
+
+summary {
+    font-weight: bold;
+    font-size: larger;
+    cursor: pointer;
+}
+
+summary {
+    list-style: none;
+    cursor: pointer;
+    position: relative;
+    padding-inline-start: 1.25rem;
+}
+
+summary::marker,
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::before {
+    content: "▶";
+    position: absolute;
+    inset-inline-start: 0;
+    font-size: 0.8em;
+    transition: transform 0.25s ease;
+}
+
+details[open] summary::before {
+    transform: rotate(90deg);
+}
+
+details::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow-y: clip;
+    transition:
+        block-size 0.3s ease,
+        opacity 0.3s ease,
+        content-visibility 0.3s ease allow-discrete;
+}
+
+details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+}
+
+details {
+    border-top: 1px solid rgba(255, 255, 255);
+    border-bottom: 1px solid rgba(255, 255, 255);
+    padding: 0.75rem 0;
+    margin: 1rem 0;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid white;
+}
 
 img.previmg {
-    width: 300px !important;
+    width: 100% !important;
+    max-width: 300px !important;
     height: auto !important;
     border-radius: 6px;
 }
 
 img.bordure {
     border-radius: 10px;
-    border: 10px solid #204268;
+    border: clamp(5px, 1.5vw, 10px) solid var(--plirae);
+    max-width: 100%;
+    height: auto;
 }
 
 .blockgrad {
     background-color: white;
     color: black;
-    padding: 30px;
+    padding: clamp(16px, 4vw, 30px);
     border-radius: 4px;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 40px;
+    gap: clamp(20px, 4vw, 40px);
 }
 
 .flexdsp {
-    padding: 30px;
+    padding: clamp(16px, 4vw, 30px);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 40px;
+    justify-content: center;
+    gap: clamp(20px, 4vw, 40px);
 }
 
 a.b {
@@ -110,21 +187,26 @@ a.b {
     align-items: center;
     justify-content: center;
     gap: 15px;
+    max-width: 100%;
     opacity: 0;
     transform: translateY(30px);
-    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
-                opacity 0.8s ease-out;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.8s ease-out;
 }
 
 img.b {
-    /* color: inherit;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 15px; */
-    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
-                opacity 0.8s ease-out;
+    opacity: 0;
+    transform: translateY(30px);
+    max-width: 100%;
+    height: auto;
+    transition:
+        transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.8s ease-out;
+}
+
+img.b.appear {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 img.b:hover {
@@ -141,9 +223,12 @@ a.b:hover {
 }
 
 .limit {
+    width: 100%;
     max-width: 600px;
 }
 
 br.half {
-    margin-top: 50px;
+    display: block;
+    content: "";
+    margin-top: clamp(25px, 5vw, 50px);
 }

@@ -60,6 +60,19 @@
                 }
             }
 
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('appear');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
             lddat('../assets/habitats/json/deptinfo.json').then((dat) => {
                 if (dat && typeof dat === "object") {
                     for (const [k, v] of Object.entries(dat)) {
@@ -78,6 +91,15 @@
                             );
                         }
                     }
+
+                    document.querySelectorAll('#main img').forEach(img => {
+                        observer.observe(img);
+
+                        img.onerror = function () {
+                            this.onerror = null;
+                            this.src = '../assets/null.png';
+                        };
+                    });
                 }
             });
         </script>
